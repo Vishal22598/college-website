@@ -41,7 +41,7 @@ public class AdminAuthController {
                 .from("ADMIN_TOKEN", loginResponse.getToken())
                 .httpOnly(true)
                 .secure(cookieSecure)
-                .sameSite("Lax")
+                .sameSite("None")
                 .path("/")
                 .maxAge(Duration.ofMillis(expirationMs))
                 .build();
@@ -62,7 +62,7 @@ public class AdminAuthController {
                 .from("ADMIN_TOKEN", "")
                 .httpOnly(true)
                 .secure(cookieSecure)
-                .sameSite("Lax")
+                .sameSite("None")
                 .path("/")
                 .maxAge(Duration.ZERO)
                 .build();
