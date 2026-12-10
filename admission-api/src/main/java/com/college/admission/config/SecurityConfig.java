@@ -132,7 +132,10 @@ public class SecurityConfig {
         CorsConfiguration configuration = new CorsConfiguration();
 
         configuration.setAllowedOrigins(
-                List.of("http://localhost:3000")
+                List.of("http://localhost:3000",
+                        "https://college-website-ahh4-one.vercel.app"
+                )
+
         );
 
         configuration.setAllowedMethods(
