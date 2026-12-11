@@ -48,6 +48,13 @@ public class SecurityConfig {
                         .csrfTokenRequestHandler(
                                 new CsrfTokenRequestAttributeHandler()
                         )
+                        .ignoringRequestMatchers(
+                                request ->
+                                        "POST".equals(request.getMethod())
+                                                && "/api/admission-enquiries".equals(
+                                                request.getServletPath()
+                                        )
+                        )
                 )
 
                 .sessionManagement(session -> session
