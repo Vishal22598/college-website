@@ -51,8 +51,14 @@ public class SecurityConfig {
                         .ignoringRequestMatchers(
                                 request ->
                                         "POST".equals(request.getMethod())
-                                                && "/api/admission-enquiries".equals(
-                                                request.getServletPath()
+                                                && (
+                                                "/api/admission-enquiries".equals(
+                                                        request.getServletPath()
+                                                )
+                                                        ||
+                                                        "/api/admin/login".equals(
+                                                                request.getServletPath()
+                                                        )
                                         )
                         )
                 )
