@@ -110,5 +110,5 @@ public class AdmissionEnquiry {
     public LocalDateTime getCreatedAt() {
         return createdAt;
     }
-    
+
 }
