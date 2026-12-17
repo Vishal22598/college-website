@@ -2,6 +2,8 @@
 package com.college.admission.entity;
 
 import jakarta.persistence.*;
+import org.hibernate.annotations.CreationTimestamp;
+
 import java.time.LocalDateTime;
 
 @Entity
@@ -33,8 +35,10 @@ public class AdmissionEnquiry {
     @Column(nullable = false, length = 20)
     private String status = "NEW";
 
+    @CreationTimestamp
     @Column(name = "created_at", insertable = false, updatable = false)
     private LocalDateTime createdAt;
+
 
     public AdmissionEnquiry() {
     }
@@ -106,4 +110,5 @@ public class AdmissionEnquiry {
     public LocalDateTime getCreatedAt() {
         return createdAt;
     }
+    
 }
